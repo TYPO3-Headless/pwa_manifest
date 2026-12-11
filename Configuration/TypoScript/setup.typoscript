@@ -42,7 +42,13 @@ page {
     198765 = TEXT
     198765 {
       data = path : EXT:pwa_manifest/Resources/Public/JavaScript/sw.js
-      wrap = if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register('/|'); }); }
+      # TYPO3 13 returns a relative path, TYPO3 14 an absolute one: exactly one leading slash (not for a full URL)
+      replacement.10 {
+        search = #^(?![a-z][a-z0-9+.-]*:)/*#i
+        replace = /
+        useRegExp = 1
+      }
+      wrap = if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register('|'); }); }
     }
   }
 }

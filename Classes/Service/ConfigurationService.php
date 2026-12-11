@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FriendsOfTYPO3\PwaManifest\Service;
 
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Resource\Exception\InvalidFileException;
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
@@ -42,6 +43,7 @@ class ConfigurationService
      * @throws InvalidFileException
      * @throws ResourceDoesNotExistException
      */
+    #[AsAllowedCallable]
     public function provideConfiguration(string $content, array $conf, ServerRequestInterface $request): string
     {
         $this->request = $request;
@@ -111,6 +113,7 @@ class ConfigurationService
     protected function getShortcutsConfiguration(array $siteConfiguration): array
     {
         $contentObject = GeneralUtility::makeInstance(ContentObjectRenderer::class);
+        $contentObject->setRequest($this->request);
         $shortcuts = [];
         for ($i = 1; $i <= 3; $i++) {
             if (
